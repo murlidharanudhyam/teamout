@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TEAMOUT – Corporate offsite planner</title>
+<meta name="claude:search" content="TEAMOUT is a multipage prototype website for planning corporate team offsites. It has a homepage, budget planner, packages, resort listings, activities, itinerary and booking, and a vendor dashboard. Similar to a travel or event booking site.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0f2a3d;--bg:#f4f8f8;--card:#fff;--line:#d3e1e1;--teal:#157a78;--teal2:#e0f1f0;--sun:#f2b632;--sunink:#3a2a00;--mute:#51666f;--bad:#c0392b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#e8f2f3;--bg:#0b1c26;--card:#112733;--line:#24414f;--teal:#4cc3c0;--teal2:#123a40;--mute:#9db4bc;--bad:#ff8a7a;color-scheme:dark}}
+:root[data-theme="dark"]{--ink:#e8f2f3;--bg:#0b1c26;--card:#112733;--line:#24414f;--teal:#4cc3c0;--teal2:#123a40;--mute:#9db4bc;--bad:#ff8a7a;color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 "DM Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque","DM Sans",system-ui,sans-serif;line-height:1.1;margin:0}
+h1{font-size:clamp(2.3rem,6vw,4.2rem);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(1.6rem,3.5vw,2.3rem);font-weight:800}
+h3{font-size:1.15rem;font-weight:600}
+p{margin:0}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.page{padding:44px 0 64px;min-height:70vh}
+.band{padding:56px 0}.alt{background:var(--card);border-block:1px solid var(--line)}
+.lead{color:var(--mute);max-width:60ch;margin-top:10px}
+nav{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+nav .wrap{display:flex;align-items:center;gap:16px;height:56px}
+.logo{font:800 1.3rem "Bricolage Grotesque",sans-serif;color:var(--ink);text-decoration:none}
+.logo b{color:var(--teal)}
+.links{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none}
+.links a{color:var(--mute);text-decoration:none;font-size:.93rem;white-space:nowrap;padding:6px 11px;border-radius:8px}
+.links a:hover{color:var(--ink)}
+.links a[aria-current=page]{background:var(--teal2);color:var(--ink);font-weight:700}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.btn{background:var(--sun);color:var(--sunink);border:0;border-radius:10px;padding:12px 20px;font:700 1rem "DM Sans",sans-serif;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.sm{padding:8px 14px}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.hero .lead{font-size:1.1rem;margin:16px 0 24px}
+.ticket{background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:22px;transform:rotate(1.5deg)}
+.ticket h3{margin-bottom:4px}.ticket .sub{color:var(--mute);font-size:.9rem;margin-bottom:12px}
+.ticket li{display:grid;grid-template-columns:78px 1fr;padding:7px 0;border-bottom:1px dashed var(--line);list-style:none}
+.ticket ul{margin:0;padding:0}
+.ticket .tot{display:flex;justify-content:space-between;align-items:baseline;margin-top:12px}
+.ticket .tot strong{font:800 1.9rem "Bricolage Grotesque",sans-serif;color:var(--teal)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:24px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:24px;align-items:start}
+.pk,.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.pk.sel{border:2px solid var(--teal)}
+.pk ul,.box ul{margin:0;padding-left:18px;color:var(--mute);font-size:.94rem}
+.pp{font:800 1.6rem "Bricolage Grotesque",sans-serif}
+.pk .btn,.pk a.btn{margin-top:auto;text-align:center}
+.steps{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;counter-reset:s}
+.steps li{counter-increment:s;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px 16px 16px 56px;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:14px;top:14px;width:30px;height:30px;border-radius:50%;background:var(--teal);color:#fff;font-weight:700;display:grid;place-items:center}
+.steps b{display:block}.steps span{color:var(--mute);font-size:.92rem}
+.planner{background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:20px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+label.f{display:block;font-size:.85rem;color:var(--mute);font-weight:500;margin-bottom:10px}
+input[type=number],input[type=text],input[type=email],input[type=password],select{width:100%;margin-top:4px;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:500 1rem "DM Sans",sans-serif}
+.tog{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}
+.tog label,.chip{border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer;font-size:.92rem;background:var(--bg);user-select:none;position:relative}
+.chip{background:var(--card);padding:10px 16px}
+.tog input,.chip input{position:absolute;opacity:0;pointer-events:none}
+.tog label:has(input:checked),.chip:has(input:checked){background:var(--teal);border-color:var(--teal);color:#fff}
+.tog label:has(input:focus-visible),.chip:has(input:focus-visible){outline:3px solid var(--sun);outline-offset:2px}
+.result{background:var(--teal2);border-radius:12px;padding:14px}
+.result table{width:100%;border-collapse:collapse;font-size:.95rem}
+.result td{padding:3px 0}.result td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.big{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);margin-top:8px;padding-top:10px}
+.big strong{font:800 2rem "Bricolage Grotesque",sans-serif}
+.status{margin-top:8px;font-size:.9rem;font-weight:500}.ok{color:var(--teal)}.over{color:var(--bad)}
+.scroll{overflow-x:auto;margin-top:24px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+table.cmp{border-collapse:collapse;width:100%;min-width:560px}
+.cmp th,.cmp td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);font-size:.94rem}
+.cmp tr:last-child td{border-bottom:0}
+.cmp button{padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 .9rem "DM Sans",sans-serif;cursor:pointer}
+.tabs{display:flex;gap:8px;margin:20px 0 14px;flex-wrap:wrap}
+.tabs button{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:9px 16px;border-radius:999px;font:500 .95rem "DM Sans",sans-serif;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.note{margin-top:14px;color:var(--mute);font-size:.9rem}
+.rs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:20px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}.tags span{background:var(--teal2);border-radius:999px;padding:3px 10px;font-size:.82rem}
+.av{font-size:.88rem;font-weight:500}.av.few{color:#b36b00}
+@media (prefers-color-scheme:dark){.av.few{color:var(--sun)}}
+.bd{border-radius:999px;padding:3px 10px;font-size:.85rem;font-weight:500;background:var(--teal2)}
+.tl{list-style:none;margin:0;padding:0;border-left:3px solid var(--teal)}
+.tl li{display:grid;grid-template-columns:84px 1fr;padding:9px 0 9px 16px;border-bottom:1px solid var(--line)}
+.confirm{background:var(--ink);color:var(--bg);border-radius:16px;padding:28px;margin-top:24px}
+.confirm p{opacity:.85;margin:8px 0 16px}
+#slip{margin-top:18px;background:var(--bg);color:var(--ink);border-radius:12px;padding:16px;display:none}
+.cta{background:var(--ink);color:var(--bg);border-radius:18px;padding:36px;text-align:center}
+.cta p{opacity:.85;margin:10px auto 20px;max-width:50ch}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--mute);font-size:.9rem}
+dialog{border:2px solid var(--ink);border-radius:16px;background:var(--card);color:var(--ink);padding:24px;width:min(400px,92vw)}
+dialog::backdrop{background:rgba(5,15,22,.6)}
+#err{color:var(--bad);font-size:.9rem;min-height:1.3em}
+input[type=date],input[type=time],textarea{width:100%;margin-top:4px;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:500 1rem "DM Sans",sans-serif}
+.pl{grid-template-columns:1.1fr .9fr}.stick{position:sticky;top:72px;display:grid;gap:16px}.sec{margin-bottom:16px}
+.tl li{grid-template-columns:84px 1fr auto}.tl button{background:none;border:0;color:var(--mute);cursor:pointer;font-size:1.3rem;line-height:1}
+.bk{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:12px}.bk h3{margin-bottom:4px}
+.star{color:var(--sun);font-size:1.1rem}.cancel{color:var(--bad)}#nl{margin:8px 0 0;padding-left:18px;color:var(--mute);font-size:.94rem}
+@media (max-width:820px){.hero,.two,.grid3,.steps,.pl{grid-template-columns:1fr}.stick{position:static}.grid4{grid-template-columns:1fr 1fr}.ticket{transform:none}.band{padding:40px 0}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a class="logo" href="#home">TEAM<b>OUT</b></a>
+<div class="links" id="links">
+<a href="#home">Home</a><a href="#planner">Customise</a><a href="#packages">Packages</a><a href="#resorts">Resorts</a><a href="#activities">Activities</a><a href="#itinerary">Itinerary</a><a href="#bookings" id="bk">Bookings</a><a href="#vendor">Vendors</a></div>
+<button class="btn sm" id="lg">Log in</button></div></nav>
+
+<!-- HOME -->
+<main data-p="home">
+<div class="band"><div class="wrap hero">
+<div><h1>Plan the team outing in one place.</h1>
+<p class="lead">Resorts, food, transport and activities usually come from four different providers. TEAMOUT brings them into one booking and shows the cost per person as you plan.</p>
+<a class="btn" href="#planner">Plan your offsite</a> <a class="btn ghost" href="#packages">Browse packages</a></div>
+<div class="ticket"><h3>Sample outing</h3><p class="sub">50 employees · Two-Day Package</p>
+<ul><li><b>8:00 AM</b><span>Departure</span></li><li><b>11:00 AM</b><span>Team-building games</span></li><li><b>1:00 PM</b><span>Lunch</span></li><li><b>5:00 PM</b><span>Entertainment</span></li></ul>
+<div class="tot"><span>Cost per employee</span><strong id="hpp"></strong></div></div>
+</div></div>
+
+<div class="band alt"><div class="wrap"><h2>Everything the day needs</h2>
+<div class="grid4">
+<div class="box"><h3>Accommodation</h3><p class="note" style="margin:0">Resorts, cottages, pools and meeting halls.</p><a href="#resorts" class="btn ghost sm" style="margin-top:auto;text-align:center">Find a resort</a></div>
+<div class="box"><h3>Food and catering</h3><p class="note" style="margin:0">Buffets, veg and non-veg meals, snacks.</p><a href="#planner" class="btn ghost sm" style="margin-top:auto;text-align:center">Add to plan</a></div>
+<div class="box"><h3>Transportation</h3><p class="note" style="margin:0">Buses and tempo travellers with pickup and drop.</p><a href="#planner" class="btn ghost sm" style="margin-top:auto;text-align:center">Add to plan</a></div>
+<div class="box"><h3>Activities</h3><p class="note" style="margin:0">Outdoor, indoor and entertainment for the whole team.</p><a href="#activities" class="btn ghost sm" style="margin-top:auto;text-align:center">Pick activities</a></div>
+</div></div></div>
+
+<div class="band"><div class="wrap"><h2>How it works</h2>
+<ol class="steps">
+<li><b>Register</b><span>HR managers create a company account.</span></li>
+<li><b>Enter requirements</b><span>Location, employees, date and budget.</span></li>
+<li><b>Choose facilities</b><span>Stay, food, transport and activities.</span></li>
+<li><b>Compare packages</b><span>Prices, facilities and availability.</span></li>
+<li><b>Review budget and itinerary</b><span>See the cost and the day plan.</span></li>
+<li><b>Confirm booking</b><span>Get a booking reference.</span></li></ol></div></div>
+
+<div class="band alt"><div class="wrap"><h2>Packages to start from</h2><div class="grid3" id="hp"></div></div></div>
+
+<div class="band"><div class="wrap"><div class="cta"><h2>Ready to plan?</h2><p>Start with the budget planner, or create an account as a company or a vendor.</p>
+<a class="btn" href="#planner">Open the planner</a> <button class="btn ghost" id="lg2" style="color:var(--bg);border-color:var(--bg)">Log in or register</button></div></div></div>
+</main>
+
+<!-- PLANNER -->
+<main data-p="planner" class="page" hidden><div class="wrap">
+<h1 style="font-size:clamp(2rem,5vw,3rem)">Customise your offsite</h1>
+<p class="lead">Start from a package or build your own. Every choice updates the cost on the right.</p>
+<div class="two pl" style="align-items:start">
+<div id="form"></div>
+<div class="stick"><div class="planner"><h3 style="margin-bottom:10px">Live cost</h3><div class="result" aria-live="polite"><table><tbody id="rows"></tbody></table>
+<div class="big"><span>Cost per employee</span><strong id="pp">₹0</strong></div><div class="status" id="st"></div></div></div>
+<div class="box"><h3>Your plan so far</h3><ul class="sumc"></ul>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><a class="btn ghost sm" href="#resorts">Choose resort</a><a class="btn ghost sm" href="#activities">Pick activities</a><a class="btn sm" href="#itinerary">View itinerary</a></div></div></div>
+</div></div></main>
+
+<!-- PACKAGES -->
+<main data-p="packages" class="page" hidden><div class="wrap">
+<h1 style="font-size:clamp(2rem,5vw,3rem)">Packages</h1>
+<p class="lead">Pick one to load it into the planner, then change facilities if you need to.</p>
+<div class="grid3" id="cards"></div>
+<div class="scroll"><table class="cmp"><thead><tr><th>Facility</th><th>One-Day</th><th>Two-Day</th><th>Adventure</th></tr></thead><tbody>
+<tr><td>Accommodation</td><td>Not included</td><td>1 night at a resort</td><td>1 night, camp or cottage</td></tr>
+<tr><td>Food</td><td>Lunch and snacks</td><td>All meals and snacks</td><td>All meals and snacks</td></tr>
+<tr><td>Transport</td><td>Bus or tempo traveller</td><td>Bus or tempo traveller</td><td>Bus or tempo traveller</td></tr>
+<tr><td>Activities</td><td>Team-building games</td><td>Indoor, outdoor and entertainment</td><td>Adventure and group challenges</td></tr>
+<tr><td>Estimated cost per person*</td><td id="m1"></td><td id="m2"></td><td id="m3"></td></tr>
+<tr><td>Total for your headcount</td><td id="t1"></td><td id="t2"></td><td id="t3"></td></tr>
+<tr><td>Against your budget</td><td id="f1"></td><td id="f2"></td><td id="f3"></td></tr></tbody></table></div>
+<p class="note">*Illustrative rates for this prototype. Real prices will come from vendors.</p></div></main>
+
+<!-- RESORTS -->
+<main data-p="resorts" class="page" hidden><div class="wrap">
+<h1 style="font-size:clamp(2rem,5vw,3rem)">Find a resort</h1>
+<p class="lead">Compare sample listings. Choosing one sets the accommodation rate in your planner.</p>
+<div class="row" style="max-width:520px;margin-top:16px"><label class="f">Location<select id="rloc"></select></label><label class="f">Sort by<select id="rsort"><option value="p">Price, low to high</option><option value="c">Capacity, high to low</option></select></label></div>
+<div class="rs" id="rs"></div><p class="note">Sample listings with illustrative prices per person per night.</p></div></main>
+
+<!-- ACTIVITIES -->
+<main data-p="activities" class="page" hidden><div class="wrap">
+<h1 style="font-size:clamp(2rem,5vw,3rem)">Activities</h1>
+<p class="lead">Select as many as you like. Each has a price per person, and your picks appear in the itinerary.</p>
+<div class="tabs" role="tablist" id="tabs"></div><div class="chips" id="chips"></div>
+<p class="note" id="picked"></p><a class="btn" href="#itinerary" style="margin-top:18px">View itinerary</a></div></main>
+
+<!-- ITINERARY -->
+<main data-p="itinerary" class="page" hidden><div class="wrap">
+<h1 style="font-size:clamp(2rem,5vw,3rem)">Itinerary and booking</h1>
+<div class="two"><div><h3 style="margin-bottom:6px">Day plan</h3><p class="note" style="margin:0 0 12px">Remove any row or add your own stops.</p><ol class="tl" id="tl"></ol>
+<div style="display:grid;grid-template-columns:120px 1fr auto;gap:8px;margin-top:14px;align-items:end"><label class="f" style="margin:0">Time<input type="time" id="xt"></label><label class="f" style="margin:0">Stop or activity<input type="text" id="xx"></label><button class="btn sm" id="xa" style="height:42px">Add</button></div>
+<button class="btn ghost sm" id="xr" style="margin-top:10px">Reset itinerary</button></div>
+<div class="box"><h3>Booking summary</h3><ul class="sumc"></ul></div></div>
+<div class="confirm"><h3>Payment and confirmation</h3><p>Choose how to pay. This is a demo, so no money moves.</p>
+<label class="f" style="color:inherit;max-width:260px">Payment method<select id="pay"><option>UPI</option><option>Credit or debit card</option><option>Net banking</option><option>Pay later</option></select></label>
+<button class="btn" id="go">Pay and confirm booking</button><div id="slip" role="status"></div></div></div></main>
+
+<!-- BOOKINGS -->
+<main data-p="bookings" class="page" hidden><div class="wrap">
+<h1 style="font-size:clamp(2rem,5vw,3rem)">Bookings</h1>
+<div class="two"><div><h3 style="margin-bottom:12px">My bookings</h3><div id="bl"></div></div>
+<div class="box"><h3>Notifications</h3><ul id="nl"></ul></div></div></div></main>
+
+<!-- VENDOR -->
+<main data-p="vendor" class="page" hidden><div class="wrap">
+<h1 style="font-size:clamp(2rem,5vw,3rem)">For vendors</h1>
+<div class="two">
+<div class="box"><h3>Company or HR manager</h3><ul><li>Create an account and enter employee count, location, date and budget</li><li>Compare packages and choose activities</li><li>Confirm bookings and manage the itinerary</li></ul></div>
+<div class="box"><h3>Service provider or vendor</h3><ul><li>List resorts, food, transport and activities</li><li>Set prices and availability</li><li>Receive and confirm bookings from companies</li></ul></div></div>
+<h2 style="margin-top:44px">Vendor dashboard</h2><p class="lead">A preview of what a service provider sees. Accept a request to confirm it.</p>
+<div class="grid3" id="vstats"></div>
+<div class="scroll"><table class="cmp"><thead><tr><th>Company</th><th>Service</th><th>Date</th><th>Guests</th><th>Amount</th><th>Status</th></tr></thead><tbody id="vrows"></tbody></table></div></div></main>
+
+<dialog id="dlg" aria-labelledby="dt"><h3 id="dt">Welcome to TEAMOUT</h3>
+<div class="tabs" role="tablist"><button role="tab" id="tl1" aria-selected="true">Log in</button><button role="tab" id="tl2" aria-selected="false">Register</button></div>
+<label class="f">I am a<select id="role"><option value="hr">Company or HR manager</option><option value="vendor">Service provider or vendor</option></select></label>
+<label class="f" id="nmw" style="display:none">Company or business name<input type="text" id="nm" autocomplete="organization"></label>
+<label class="f">Email<input type="email" id="em" autocomplete="email"></label>
+<label class="f">Password (6 or more characters)<input type="password" id="pw" autocomplete="current-password"></label>
+<p id="err" role="alert"></p><button class="btn" id="sub">Log in</button> <button class="btn ghost" id="cx">Cancel</button>
+<p class="note" style="font-size:.82rem">Demo only. No account is created or stored.</p></dialog>
+
+<footer><div class="wrap">TEAMOUT prototype · A Study on TEAMOUT: An Integrated Solution for Organising Corporate Team Offsites at Cognizant, Coimbatore</div></footer>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+function inr(n){return "₹"+Math.round(n).toLocaleString("en-IN")}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+var PAGES=["home","planner","packages","resorts","activities","itinerary","bookings","vendor"];
+function route(){var h=location.hash.slice(1);if(PAGES.indexOf(h)<0)h="home";
+ document.querySelectorAll("[data-p]").forEach(function(e){e.hidden=e.dataset.p!==h});
+ document.querySelectorAll("#links a").forEach(function(a){if(a.getAttribute("href")==="#"+h)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+ window.scrollTo(0,0)}
+function go(h){if(location.hash==="#"+h)route();else location.hash=h}
+window.addEventListener("hashchange",route);
+
+var LOC={"Valparai":100,"Ooty":90,"Coonoor":75,"Siruvani":40,"Coimbatore city (day trip)":25};
+var VEH={"Bus":[3,50],"Mini-bus":[4,25],"Tempo traveller":[5,12]};
+var ROOM={"Double sharing room":1,"Triple sharing room":.85,"Single room":1.6,"Cottage (4 sharing)":.9};
+var STY={"Buffet":1,"Group set meals":.9,"Boxed meals":.8};
+var STT={"Resort":1,"Hotel":.9};
+var A={"Outdoor":[["Cricket",60],["Football",60],["Volleyball",50],["Tug of war",50],["Treasure hunt",80],["Obstacle course",100],["Team relay races",50],["Adventure activities",150]],
+"Indoor":[["Chess",20],["Carrom",20],["Table tennis",30],["Dumb charades",20],["Quiz competitions",40],["Puzzles and problem-solving",30],["Board games",30],["Team discussions",20]],
+"Entertainment":[["DJ and music",100],["Karaoke",60],["Campfire",80],["Group dancing",50],["Talent shows",40],["Photography sessions",60],["Awards and celebrations",70]]};
+var PR={};Object.keys(A).forEach(function(k){A[k].forEach(function(a){PR[a[0]]=a[1]})});
+var DEF={days:2,accOn:true,stayOn:true,stayType:"Resort",room:"Double sharing room",pool:false,hall:false,foodOn:true,mb:true,ml:true,md:true,ms:true,style:"Buffet",nonveg:0,trOn:true,veh:"Bus",pickups:1,actOn:true};
+var PRE={one:{n:"One-Day Package",c:{days:1,accOn:false,mb:false,md:false},a:["Treasure hunt","Quiz competitions","Tug of war","Team relay races"],l:["Lunch and snacks","Bus pickup and drop","Team-building games"]},
+two:{n:"Two-Day Package",c:{},a:["Treasure hunt","Quiz competitions","Campfire"],l:["1 night at a resort","All meals and snacks","Transport with pickup and drop","Indoor, outdoor and entertainment"]},
+adv:{n:"Adventure Package",c:{room:"Cottage (4 sharing)"},a:["Adventure activities","Obstacle course","Team relay races","Tug of war"],l:["1 night, camp or cottage","All meals and snacks","Outdoor games and obstacle course","Group challenges"]}};
+var C=Object.assign({emp:50,bud:75000,date:"",loc:"Valparai",dist:100,base:500,pickNames:""},DEF),sel={},pkey="two",resort=null;
+function setSel(a){sel={};a.forEach(function(x){sel[x]=1})}setSel(PRE.two.a);
+function tcost(c){return VEH[c.veh][0]*(+c.dist||0)+Math.max(0,(+c.pickups||1)-1)*10}
+function calc(c,s){var e=Math.max(1,+c.emp||1),d=Math.max(1,+c.days||1),r={},n=c.accOn&&c.stayOn?d-1:0;
+ r.a=c.accOn?n*c.base*STT[c.stayType]*ROOM[c.room]*e+(c.pool?50*d*e:0)+(c.hall?6000*d:0):0;
+ var m=(c.mb?40:0)+(c.ml?70:0)+(c.md?70:0)+(c.ms?20:0);
+ r.f=c.foodOn?m*STY[c.style]*d*e+((c.ml||c.md)?Math.min(+c.nonveg||0,e)*40*d:0):0;
+ r.t=c.trOn?tcost(c)*e:0;
+ r.c=c.actOn?Object.keys(s).reduce(function(a,k){return a+PR[k]},0)*e:0;
+ r.tot=r.a+r.f+r.t+r.c;r.e=e;r.pp=r.tot/e;r.n=n;return r}
+function pc(k){var s={};PRE[k].a.forEach(function(a){s[a]=1});return calc(Object.assign({},C,DEF,PRE[k].c),s)}
+
+function opt(o){return Object.keys(o).map(function(k){return"<option>"+k+"</option>"}).join("")}
+function S(k,l,o){return'<label class="f">'+l+'<select data-k="'+k+'">'+opt(o)+"</select></label>"}
+function N(k,l,min,max){return'<label class="f">'+l+'<input type="number" data-k="'+k+'" min="'+min+'"'+(max?' max="'+max+'"':"")+"></label>"}
+function K(k,l){return'<label><input type="checkbox" data-k="'+k+'">'+l+"</label>"}
+$("form").innerHTML=
+'<div class="box sec"><h3>Trip details</h3><label class="f">Start from<select id="pre"><option value="one">One-Day Package</option><option value="two">Two-Day Package</option><option value="adv">Adventure Package</option><option value="custom">Custom package</option></select></label>'+
+'<div class="row">'+N("emp","Employees",1,1000)+N("bud","Total budget (₹)",0)+'</div><div class="row">'+S("loc","Location",LOC)+'<label class="f">Date<input type="date" data-k="date"></label></div>'+N("days","Trip length (days)",1,5)+'</div>'+
+'<div class="box sec"><h3>Accommodation and venue</h3><div class="tog">'+K("accOn","Include")+K("stayOn","Overnight rooms")+K("pool","Swimming pool (+₹50 per person a day)")+K("hall","Conference hall (+₹6,000 a day)")+'</div><div class="row">'+S("stayType","Resort or hotel",STT)+S("room","Room type",ROOM)+'</div><p class="note" id="bnote" style="margin:0"></p></div>'+
+'<div class="box sec"><h3>Food and catering</h3><div class="tog">'+K("foodOn","Include")+K("mb","Breakfast")+K("ml","Lunch")+K("md","Dinner")+K("ms","Snacks and refreshments")+'</div><div class="row">'+S("style","Meal style",STY)+N("nonveg","Non-veg guests (others vegetarian)",0)+'</div><p class="note" id="fnote" style="margin:0"></p></div>'+
+'<div class="box sec"><h3>Transportation</h3><div class="tog">'+K("trOn","Include pickup and drop")+'</div><div class="row">'+S("veh","Vehicle",VEH)+N("dist","Distance one way (km)",0)+'</div><div class="row">'+N("pickups","Pickup locations",1,10)+'<label class="f">Pickup points<input type="text" data-k="pickNames" placeholder="e.g. Gandhipuram, Saibaba Colony"></label></div><p class="note" id="tnote" style="margin:0"></p></div>'+
+'<div class="box sec"><h3>Activities</h3><div class="tog">'+K("actOn","Include")+'</div><p class="note" id="anote" style="margin:0"></p><a class="btn ghost sm" href="#activities" style="align-self:flex-start">Choose activities</a></div>';
+function sync(){document.querySelectorAll("#form [data-k]").forEach(function(t){var v=C[t.dataset.k];if(t.type==="checkbox")t.checked=!!v;else t.value=v})}
+$("form").addEventListener("input",function(e){var t=e.target,k=t.dataset.k;
+ if(t.id==="pre"){if(t.value==="custom")pkey="custom";else{pkey=t.value;Object.assign(C,DEF,PRE[pkey].c);setSel(PRE[pkey].a);sync()}render();return}
+ if(!k)return;C[k]=t.type==="checkbox"?t.checked:t.type==="number"?(t.value===""?0:+t.value):t.value;
+ if(k==="loc"){C.dist=LOC[C.loc];sync()}
+ if(["emp","bud","date","loc"].indexOf(k)<0)pkey="custom";render()});
+
+function render(){var r=calc(C,sel),e=r.e,vh=C.trOn?Math.ceil(e/VEH[C.veh][1]):0,pn=pkey==="custom"?"Custom package":PRE[pkey].n;
+ $("pre").value=pkey;
+ $("rows").innerHTML=[["Accommodation and venue",r.a],["Food",r.f],["Transportation",r.t],["Activities",r.c]].map(function(x){return"<tr><td>"+x[0]+"</td><td>"+inr(x[1])+"</td></tr>"}).join("")+"<tr><td><b>Total for "+e+"</b></td><td><b>"+inr(r.tot)+"</b></td></tr>";
+ $("pp").textContent=inr(r.pp);var st=$("st"),b=+C.bud||0;
+ if(!b)st.textContent="";else if(r.tot<=b){st.className="status ok";st.textContent="Within budget. You have "+inr(b-r.tot)+" left."}else{st.className="status over";st.textContent="Over budget by "+inr(r.tot-b)+". Remove a facility or pick a smaller package."}
+ $("bnote").textContent="Room rate "+inr(C.base)+" per person a night"+(resort?" at "+resort.n+".":" (estimate). Choose a resort to set it.");
+ $("fnote").textContent=C.foodOn?(e-Math.min(+C.nonveg||0,e))+" vegetarian and "+Math.min(+C.nonveg||0,e)+" non-veg guests.":"";
+ $("tnote").textContent=C.trOn?vh+" "+C.veh.toLowerCase()+(vh>1?"s":"")+" needed · "+inr(tcost(C))+" per person round trip.":"";
+ var ak=Object.keys(sel),ap=ak.reduce(function(a,k){return a+PR[k]},0);
+ $("anote").textContent=ak.length+" selected, "+inr(ap)+" per person.";
+ var M=[["mb","breakfast"],["ml","lunch"],["md","dinner"],["ms","snacks"]].filter(function(x){return C[x[0]]}).map(function(x){return x[1]});
+ var L=["Package: "+pn,"Employees: "+e+" · "+C.loc+(C.date?" · "+esc(C.date):"")];
+ if(resort)L.push("Resort: "+resort.n+(e>resort.c?" (sleeps "+resort.c+", fewer than your "+e+")":""));
+ L.push("Stay: "+(C.accOn?C.stayType+", "+C.room.toLowerCase()+", "+(r.n?r.n+" night"+(r.n>1?"s":""):"no overnight")+(C.pool?", pool":"")+(C.hall?", conference hall":""):"not included"));
+ L.push("Food: "+(C.foodOn?(M.join(", ")||"none")+", "+C.style.toLowerCase():"not included"));
+ L.push("Transport: "+(C.trOn?vh+" × "+C.veh.toLowerCase()+", "+(+C.pickups||1)+" pickup point"+((+C.pickups||1)>1?"s":"")+(C.pickNames?" ("+esc(C.pickNames)+")":""):"not included"));
+ L.push("Activities: "+(C.actOn?ak.length+" selected":"not included"),"Estimated total: "+inr(r.tot));
+ document.querySelectorAll(".sumc").forEach(function(u){u.innerHTML=L.map(function(x){return"<li>"+x+"</li>"}).join("")});
+ var pcs=function(home){return["one","two","adv"].map(function(k){var p=PRE[k],c=pc(k);return'<div class="pk'+(!home&&pkey===k?" sel":"")+'"><h3>'+p.n+'</h3><div class="pp">'+inr(c.pp)+' <span style="font:500 .85rem DM Sans,sans-serif;color:var(--mute)">per person</span></div><ul>'+p.l.map(function(x){return"<li>"+x+"</li>"}).join("")+"</ul>"+(home?'<a class="btn ghost sm" href="#packages">See packages</a>':'<button class="btn" data-k="'+k+'">Use this package</button>')+"</div>"}).join("")};
+ $("hp").innerHTML=pcs(true);$("cards").innerHTML=pcs(false);$("hpp").textContent=inr(pc("two").pp);
+ ["one","two","adv"].forEach(function(k,i){var c=pc(k);$("m"+(i+1)).textContent=inr(c.pp);$("t"+(i+1)).textContent=inr(c.tot);$("f"+(i+1)).textContent=!b?"Enter a budget":c.tot<=b?"Within budget":"Over by "+inr(c.tot-b)});
+ itin();pk()}
+$("cards").addEventListener("click",function(e){var b=e.target.closest("button");if(b){pkey=b.dataset.k;Object.assign(C,DEF,PRE[pkey].c);setSel(PRE[pkey].a);sync();chips();render();go("planner")}});
+
+var tab="Outdoor";
+function tabs(){$("tabs").innerHTML=Object.keys(A).map(function(k){return'<button role="tab" aria-selected="'+(k===tab)+'" data-t="'+k+'">'+k+"</button>"}).join("")}
+function chips(){$("chips").innerHTML=A[tab].map(function(a){return'<label class="chip"><input type="checkbox" data-a="'+a[0]+'"'+(sel[a[0]]?" checked":"")+">"+a[0]+" · ₹"+a[1]+"</label>"}).join("")}
+function pk(){var l=Object.keys(sel),p=l.reduce(function(a,k){return a+PR[k]},0);$("picked").textContent=l.length?l.length+" selected ("+inr(p)+" per person): "+l.join(", "):"Nothing selected yet. Pick an activity to add it to your itinerary."}
+$("tabs").addEventListener("click",function(e){var b=e.target.closest("button");if(b){tab=b.dataset.t;tabs();chips()}});
+$("chips").addEventListener("change",function(e){var a=e.target.dataset.a;if(e.target.checked)sel[a]=1;else delete sel[a];pkey="custom";render()});
+
+var H={},X=[],xi=0;
+function fm(m){var h=Math.floor(m/60),a=h>=12?"PM":"AM";h=h%12||12;return h+":"+("0"+m%60).slice(-2)+" "+a}
+function gen(){var l=Object.keys(sel),h=Math.ceil(l.length/2),a=l.slice(0,h).join(", ")||"Team-building games",b=l.slice(h).join(", ")||"Indoor and outdoor activities",r=[],stay=C.accOn&&C.stayOn&&C.days>1;
+ if(C.trOn)r.push([480,"Departure"+(C.pickNames?" from "+C.pickNames:"")]);
+ r.push([600,stay?"Arrival and check-in":"Arrival at venue"],[630,"Welcome refreshments"]);
+ if(C.actOn)r.push([660,a]);if(C.foodOn&&C.ml)r.push([780,"Lunch"]);if(C.actOn)r.push([840,b]);
+ if(C.foodOn&&C.ms)r.push([960,"Snacks and refreshments"]);if(C.foodOn&&C.md)r.push([1170,"Dinner"]);
+ if(C.trOn&&!stay)r.push([1080,"Return journey"]);if(stay)r.push([1230,"Overnight stay ("+(C.days-1)+" night"+(C.days>2?"s":"")+")"]);
+ return r}
+function itin(){var rows=gen().filter(function(x){return!H[x[1]]}).map(function(x){return{m:x[0],t:x[1],id:"g"+x[1]}}).concat(X.map(function(x){return{m:x.m,t:x.t,id:"x"+x.id}}));
+ rows.sort(function(a,b){return a.m-b.m});
+ $("tl").innerHTML=rows.map(function(r){return"<li><b>"+fm(r.m)+"</b><span>"+esc(r.t)+'</span><button data-id="'+esc(r.id)+'" aria-label="Remove '+esc(r.t)+'">×</button></li>'}).join("")}
+$("tl").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var id=b.dataset.id;if(id[0]==="g")H[id.slice(1)]=1;else X=X.filter(function(x){return"x"+x.id!==id});itin()});
+$("xa").onclick=function(){var t=$("xt").value,x=$("xx").value.trim();if(!t||!x)return;var p=t.split(":");X.push({id:++xi,m:+p[0]*60+ +p[1],t:x});$("xx").value="";itin()};
+$("xr").onclick=function(){H={};X=[];itin()};
+
+var B=[],NT=[],V=[["Sample Tech Pvt Ltd","Resort stay","14 Jan",45,40500,0],["Orbit Finance","Catering","21 Jan",60,24000,0],["Nilgiri Soft","Bus booking","28 Jan",38,11400,1],["Brightway HR","Adventure activities","3 Feb",50,17500,0]];
+function note(s){NT.unshift(s)}
+function bl(){$("bl").innerHTML=B.length?B.map(function(b,i){return'<div class="bk"><h3>'+esc(b.name)+" · "+b.ref+'</h3><p class="note" style="margin:0 0 8px">'+b.e+" employees · "+inr(b.tot)+" · "+esc(b.loc)+(b.date?" · "+esc(b.date):"")+(b.resort?" · "+esc(b.resort):"")+'</p><span class="bd">'+b.st+"</span>"+(b.st==="Confirmed"?' <button class="btn ghost sm cancel" data-c="'+i+'">Cancel booking</button>':"")+
+ (b.rt?'<p style="margin-top:10px"><span class="star">'+"★".repeat(b.rt)+"☆".repeat(5-b.rt)+"</span> "+esc(b.fb)+"</p>":'<div style="margin-top:12px"><label class="f">Rate the resort and services<select id="r'+i+'"><option value="5">5 stars</option><option value="4">4 stars</option><option value="3">3 stars</option><option value="2">2 stars</option><option value="1">1 star</option></select></label><label class="f">Feedback<input type="text" id="f'+i+'" placeholder="What went well?"></label><button class="btn sm" data-r="'+i+'">Submit feedback</button></div>')+"</div>"}).join(""):'<p class="note">No bookings yet. Customise an outing and confirm it to see it here.</p>';
+ $("nl").innerHTML=NT.length?NT.map(function(n){return"<li>"+esc(n)+"</li>"}).join(""):"<li>No notifications yet.</li>";
+ $("bk").textContent="Bookings"+(NT.length?" ("+NT.length+")":"")}
+$("bl").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;
+ if(b.dataset.c){var x=B[+b.dataset.c];x.st="Cancelled";note("Booking "+x.ref+" was cancelled.")}
+ if(b.dataset.r){var i=+b.dataset.r;B[i].rt=+$("r"+i).value;B[i].fb=$("f"+i).value.trim();note("Thanks for rating booking "+B[i].ref+" "+B[i].rt+" out of 5.")}
+ bl()});
+$("go").onclick=function(){var r=calc(C,sel),ref="TO-"+Date.now().toString(36).toUpperCase().slice(-6),m=$("pay").value,nm=pkey==="custom"?"Custom package":PRE[pkey].n;
+ B.unshift({ref:ref,name:nm,e:r.e,tot:r.tot,loc:C.loc,date:C.date,resort:resort?resort.n:"",st:"Confirmed",rt:0,fb:""});
+ note("Booking "+ref+" confirmed for "+r.e+" employees.");
+ note(m==="Pay later"?"Payment pending. Pay "+inr(r.tot)+" before the outing.":"Payment of "+inr(r.tot)+" received by "+m+" (demo).");
+ if(C.date)note("Reminder: your outing on "+C.date+" is coming up. Check pickup points and headcount.");
+ V.unshift(["Booking "+ref,nm,C.date||"Date to be set",r.e,r.tot,0]);vd();bl();
+ var s=$("slip");s.style.display="block";s.innerHTML="<h3>Booking confirmed</h3><p style=\"opacity:1;margin:6px 0\">Reference <b>"+ref+"</b> for "+r.e+" employees. Total "+inr(r.tot)+" ("+inr(r.pp)+" per person). Demo only, so no real booking was made.</p><a class=\"btn sm\" href=\"#bookings\">View my bookings</a>"};
+
+var RS=[{n:"Green Valley Retreat",l:"Ooty",p:900,c:120,t:["Pool","Conference hall","Cottages"],a:"Available"},
+{n:"Lakeside Cottages",l:"Valparai",p:650,c:60,t:["Cottages","Campfire area"],a:"Few rooms left",f:1},
+{n:"Hilltop Heights Resort",l:"Coonoor",p:1100,c:150,t:["Pool","Conference hall","DJ floor"],a:"Available"},
+{n:"Riverbend Camp",l:"Siruvani",p:500,c:80,t:["Camps","Adventure trail"],a:"Available"}];
+$("rloc").innerHTML='<option value="">All locations</option>'+RS.map(function(r){return"<option>"+r.l+"</option>"}).join("");
+function rs(){var s=$("rsort").value,f=$("rloc").value,l=RS.filter(function(r){return!f||r.l===f}).sort(function(a,b){return s==="p"?a.p-b.p:b.c-a.c});
+ $("rs").innerHTML=l.length?l.map(function(r){var on=resort&&resort.n===r.n;return'<div class="pk'+(on?" sel":"")+'"><h3>'+r.n+'</h3><p style="color:var(--mute)">'+r.l+" · sleeps "+r.c+'</p><div class="pp">'+inr(r.p)+' <span style="font:500 .85rem DM Sans,sans-serif;color:var(--mute)">per person, night</span></div><div class="tags">'+r.t.map(function(x){return"<span>"+x+"</span>"}).join("")+'</div><p class="av'+(r.f?" few":"")+'">'+r.a+"</p>"+(C.emp>r.c?'<p class="av few">Sleeps '+r.c+', fewer than your '+C.emp+"</p>":"")+'<button class="btn" data-n="'+r.n+'">'+(on?"Selected":"Use this resort")+"</button></div>"}).join(""):'<p class="note">No resorts in this location yet.</p>'}
+$("rsort").onchange=rs;$("rloc").onchange=rs;
+$("rs").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;resort=RS.filter(function(r){return r.n===b.dataset.n})[0];
+ C.base=resort.p;C.loc=resort.l;C.dist=LOC[resort.l];C.stayType="Resort";C.accOn=true;C.stayOn=true;if(C.days<2)C.days=2;if(pkey==="one")pkey="custom";sync();rs();render();go("planner")});
+
+function vd(){var pend=V.filter(function(v){return!v[5]}).length,rev=V.filter(function(v){return v[5]}).reduce(function(a,v){return a+v[4]},0);
+ $("vstats").innerHTML=[["Pending requests",pend],["Confirmed bookings",V.length-pend],["Confirmed revenue",inr(rev)]].map(function(s){return'<div class="pk"><span style="color:var(--mute)">'+s[0]+'</span><div class="pp">'+s[1]+"</div></div>"}).join("");
+ $("vrows").innerHTML=V.map(function(v,i){return"<tr><td>"+esc(v[0])+"</td><td>"+esc(v[1])+"</td><td>"+esc(v[2])+"</td><td>"+v[3]+"</td><td>"+inr(v[4])+"</td><td>"+(v[5]?'<span class="bd">Confirmed</span>':'<button data-i="'+i+'">Accept request</button>')+"</td></tr>"}).join("")}
+$("vrows").addEventListener("click",function(e){var b=e.target.closest("button");if(b){V[+b.dataset.i][5]=1;vd()}});
+
+var dlg=$("dlg"),reg=false,user=null;
+function mode(r){reg=r;$("tl1").setAttribute("aria-selected",!r);$("tl2").setAttribute("aria-selected",r);$("nmw").style.display=r?"block":"none";$("sub").textContent=r?"Create account":"Log in";$("err").textContent=""}
+function openD(){if(user){user=null;$("lg").textContent="Log in";return}mode(false);if(dlg.showModal)dlg.showModal();else dlg.setAttribute("open","")}
+$("tl1").onclick=function(){mode(false)};$("tl2").onclick=function(){mode(true)};
+$("lg").onclick=openD;$("lg2").onclick=openD;$("cx").onclick=function(){dlg.close()};
+$("sub").onclick=function(){var e=$("em").value.trim(),p=$("pw").value,n=$("nm").value.trim();
+ if(reg&&!n){$("err").textContent="Enter your company or business name.";return}
+ if(e.indexOf("@")<1||e.indexOf(".")<0){$("err").textContent="Enter a valid email address.";return}
+ if(p.length<6){$("err").textContent="Password needs 6 or more characters.";return}
+ user={e:e};dlg.close();$("lg").textContent="Sign out ("+(reg&&n?n:e.split("@")[0])+")";go($("role").value==="vendor"?"vendor":"planner")};
+sync();rs();vd();tabs();chips();render();bl();route();
+})();
+</script>
+</body>
+</html>
